@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BizAI - Products</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>BizAI</h1>
+    <nav>
+      <a href="index.html">Customers</a>
+      <a href="products.html">Products</a>
+    </nav>
+    <button id="themeToggle">🌙 Dark Mode</button>
+  </header>
+
+  <main>
+
+    <!-- Live search + refresh -->
+    <div class="card">
+      <input type="text" id="productSearch" placeholder="Search products..." />
+      <button id="refreshBtn">🔄 Refresh</button>
+    </div>
+
+    <!-- Products table (filled by fetch) -->
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Price</th><th>Category</th></tr>
+        </thead>
+        <tbody id="productRows">
+          <tr><td colspan="3" class="status-msg">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script src="static/js/config.js"></script>
+  <script src="static/js/products.js"></script>
+  <!-- reuse the same dark-mode logic as the customers page -->
+  <script>
+    if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+    document.querySelector("#themeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>

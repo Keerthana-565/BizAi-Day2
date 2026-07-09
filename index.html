@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BizAI - Customers</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>BizAI</h1>
+    <nav>
+      <a href="index.html">Customers</a>
+      <a href="products.html">Products</a>
+    </nav>
+    <button id="themeToggle">🌙 Dark Mode</button>
+  </header>
+
+  <main>
+
+    <!-- Live search -->
+    <div class="card">
+      <input type="text" id="search" placeholder="Search customers..." />
+    </div>
+
+    <!-- Customers table (filled by fetch) -->
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+        </thead>
+        <tbody id="customerRows">
+          <tr><td colspan="3" class="status-msg">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add customer form -->
+    <div class="card">
+      <h2>Add Customer</h2>
+      <form id="addForm">
+        <input type="text" id="name" placeholder="Name" />
+        <input type="email" id="email" placeholder="Email" />
+        <button type="submit">Add Customer</button>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- config.js first, so API_BASE exists before app.js runs -->
+  <script src="static/js/config.js"></script>
+  <script src="static/js/app.js"></script>
+</body>
+</html>
